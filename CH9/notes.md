@@ -115,6 +115,61 @@ int main(void){
 }
 ```
 
-### Function declarations
+## Function declarations
 
-declaration of programs are a way to help the compiler understandthe function before it is defined, when it is impossible to 
+declaration of programs are a way to help the compiler understand the function before it is defined, when it is impossible to define a function above its use. Function declaration provides a glimplse at a function's structure whose full definition will appear later. A function declaration is simmilar to the firs line of a function definition, followed by a semi-colon.
+
+```C
+return-type function-name ( parameters )
+```
+
+the declaration of the funciton must be consistent with its definition ahead. function parameter names can be ommited but this is discouraged as a documentation practice.
+
+## Arguments
+
+**Parameters** appear in function definitions, **Arguments** are expressions that appear in function calls. They can be used as synonyms where this distinction is irrelevant.
+
+in `C` arguments are passed by value: when a function is called, each argment is evaluated and assigned to the corresponding parameter as a copy.
+
+this can be an advantage in reducing the number of genuine variables needed:
+
+```C
+int power(int x, int n){
+	int i, result = 1;
+
+	for (i = 1; i <= n; i++){
+		result = result * x;
+	}
+	
+	return result
+}
+```
+
+in this function, since `n` is a copy of the original exponent, we can modify it inside of the function removing the need for `ì`.
+
+```C
+int power(int x, int n){
+	int result = 1;
+
+	while (n-- > 0){
+		result = result * x;
+	}
+	
+	return result
+}
+```
+
+This behaviour also complicates certain types of functions, like one that decomposes a `double` value into an integer part and a fractional part, since a function can't return two numbers, we might want to try passing variables and have the function modify them. This can probably be solved with pointers.
+
+## Array arguments
+
+When a function parameter is a one dimensional array, the length of the array is left unspecified:
+
+```C
+int f(int a[]){
+	...
+}
+```
+
+The length of the array must be specified as a parameter if needed, since the use of `sizeof` is not valid for an array parameter.
+## Compound Literals
