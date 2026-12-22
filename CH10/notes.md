@@ -35,5 +35,9 @@ return_type function_name(parameters){
 }
 ```
 
-## External Variables
+## External Variables (Global Variables)
 
+These variables are defined outside the body of any function. They possess the following properties
+
+- **Static storage duration** they possess static storage duration, they stay in the same memory block during the whole execution of the program.
+- **File scope** these variables are visible to any function defined after its declaration
