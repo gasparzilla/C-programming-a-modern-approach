@@ -173,3 +173,6 @@ int f(int a[]){
 
 The length of the array must be specified as a parameter if needed, since the use of `sizeof` is not valid for an array parameter.
 ## Compound Literals
+
+## Example: the quicksort algorithm
+
