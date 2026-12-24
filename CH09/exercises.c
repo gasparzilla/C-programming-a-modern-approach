@@ -69,7 +69,6 @@ int digit(int n, int k){
 }
 
 // E7
-int largest_element(int[])
 
 int main(void){
     printf("date 1: %d\n", day_of_year(1, 1, 1996));
@@ -77,10 +76,11 @@ int main(void){
     printf("date 3: %d\n", day_of_year(12, 31, 2000));
     printf("date 4: %d\n", day_of_year(12, 31, 2001));
 
-    printf("digit 1: %d\n", digit(123456789, 1));
-    printf("digit 1: %d\n", digit(123456789, 3));
-    printf("digit 1: %d\n", digit(123456789, 5));
-    printf("digit 1: %d\n", digit(123456789, 9));
-    printf("digit 1: %d\n", digit(123456789, 12));
+    printf("\n\ndigits of the number 123456789:\n");
+    printf("digit 1:  %d\n", digit(123456789, 1));
+    printf("digit 3:  %d\n", digit(123456789, 3));
+    printf("digit 5:  %d\n", digit(123456789, 5));
+    printf("digit 9:  %d\n", digit(123456789, 9));
+    printf("digit 12: %d\n", digit(123456789, 12));
     return 0;
 }
