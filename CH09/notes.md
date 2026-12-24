@@ -172,7 +172,195 @@ int f(int a[]){
 ```
 
 The length of the array must be specified as a parameter if needed, since the use of `sizeof` is not valid for an array parameter.
+
+```C
+int f(int a[]){
+    int len = sizeof(a) / sizeof(a[0]);
+	...
+}
+```
+
+`sizeof()` will not give the right anwser due to array arguments being treated as pointers.
+
+The following example sums the elements of an array, since we need to know the length of the array beforehand, it is passed as a parameter of the function.
+
+```C
+// prototype
+int sum_array(int [], int);
+
+// definition
+int sum_array(int a[], int n){
+    int sum = 0;
+
+    for (int i = 0; i < n; i++){
+        sum += a[i];
+    }
+
+    return sum;
+}
+```
+
+Functions with array parameters are allowed to change elements of said array. The change is refleced on the array since this is not copied, but used by reference.
+
+For multidimensional arrays, only the first dimension can be omitted. All other dimensions must be specified.
+
+```C
+#define DY 100
+
+// prototype
+
+// definition
+int sum_2d_array(int a[][DY], int n){
+    sum = 0;
+
+    for (int i = 0; i < n; i++){
+        for (int j = 0; j < DY; j++){
+            sum += a[i][j];
+        }
+    }
+
+    return sum;
+}
+```
+
+## Variable-Length Array Parameters
+
+`C99` adds a way for functions to directly know the length of an array.
+
+```C
+// prototype
+int sum_array(int, int [*]);
+
+// definition
+int sum_array(int n, int a[n]){
+    ...
+}
+```
+
+By having the parameter n defined before the array, we can use it to define its length exactly.
+
+The length of a variable length array can be any axpression:
+
+```C
+int conctenate(int m, int n, int a[m], int b[m], int c[n+m]);
+```
+
+And multidimensional arrays can also be ov variable length.
+
+```C
+int sum_2d_array(int n, int m, int a[n][m]);
+```
+
 ## Compound Literals
+
+Not too interesting I guess. Will revisit proably.
+
+You can define arrays on the fly by specifying what elements it contains.
+
+```C
+total = sum_array((int []){1,2,3,4,5}, 5);
+total = sum_array((int []){i, j+1, k-1, i*j*k}, 4);
+```
+
+## The `return` Statement
+
+Any non-void function must terminate using the `return` statement to return a specific value of the type defined for the function.
+
+```C
+return expression ;
+```
+
+The expression is often constant or a variable, but it can be a more complex expression.
+
+Returns can also be used in `void` functions to stop the process at a certain point, as long as no expression is being returned.
+
+## Program Termination
+
+The return of the `main()` function is a status code: 0 if program terminated normally and 1 if there is a failure.
+
+### the `exit()` function
+
+The exit function is another way to terminate a C program, being included in the `<stdlib.h>`.
+
+```C
+exit(0);
+exit(EXIT_SUCCESS);
+exit(1);
+exit(EXIT_FAILURE);
+```
+
+This function can be called enywhere in the program to terminate it.
+
+## Recursion
+
+A function is recursive if it calls or returns itself.
+
+```C
+int factorial(int n){
+    if (n <= 1){
+        return 1;
+    }
+    else{
+        return n * factorial(n-1);
+    }
+}
+```
+
+C allows recursion but is not too encouraged or used.
+
+All recursive functions require a termination condition to avoid infinite recursion.
+
 
 ## Example: the quicksort algorithm
 
+Quicksort uses recursion to implement a divide and conquer strategy in order so sort an arary.
+
+Its basic structure is:
+
++ Choose an array element _e_ and rearange the array so that the elements 1,...,i-1 are less or equal than _e_ and the elements i+1,...,n are greater or equal than _e_.
++ sort elements 1,...,i-1 recursively
++ sort elements i+1,...,n recusively
+
+```C
+#include <stdio.h>
+
+#define N 10
+
+void quicksort(int a[], int low, int high);
+int split(int a[], int low, int high);
+
+int main(void){
+    int a[N], i;
+}
+
+void quicksort(int a[], int low, int high){
+    int middle;
+
+    if (low >= high) return;
+    
+    middle = split(a, low, high);
+    quicksort(a, low, middle-1);
+    quicksort(a, middle+1, high);
+}
+
+int split(int a[], int low, int high){
+    int part_element = a[low];
+
+    for(;;){
+        while(low < high && part_element <= a[high]){
+            high--
+        }
+        if (low >= high) break;
+        a[low++] = a[high];
+
+        while(low < high && a[low] <= part_element){
+            low++;
+        }
+        if (low >= high) break;
+        a[high--] = a[low];
+    }
+
+    a[high] = part_element;
+    return high;
+}
+```
