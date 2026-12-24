@@ -3,27 +3,24 @@
 
 // prototypes
 void read_words(int counts[26]);
+bool is_anagram(int counts[26]);
 
 // main
 int main(void){
     int counts[26] = {0};
-    char ch;
 
     read_words(counts);
 
-    for (int i = 0; i < 26; i++){
-        if (alpha[i] != 0){
-            printf("The words are not anagrams.\n");
-            return 0;
-        }
-    }
+    if (is_anagram(counts)) printf("The words are anagrams.\n");
+    else printf("The words are not anagrams.\n");
 
-    printf("The words are anagrams.\n");
     return 0;
 }
 
 // definitions
-void read_word(int counts[26]){
+void read_words(int counts[26]){
+    char ch;
+
     printf("Enter the first word: ");
     while((ch = tolower(getchar())) != '\n'){
         if (isalpha(ch)){
@@ -37,6 +34,12 @@ void read_word(int counts[26]){
             counts[ch - 'a']--;
         }
     }
+}
 
+bool is_anagram(int counts[26]){
+    for (int i = 0; i < 26; i++){
+        if (counts[i] != 0) return false;
+    }
+    return true;
 }
 
