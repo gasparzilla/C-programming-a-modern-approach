@@ -40,4 +40,75 @@ return_type function_name(parameters){
 These variables are defined outside the body of any function. They possess the following properties
 
 - **Static storage duration** they possess static storage duration, they stay in the same memory block during the whole execution of the program.
-- **File scope** these variables are visible to any function defined after its declaration
+- **File scope** these variables are visible to any function defined after its declaration.
+
+### EXAMPLE: implementing a stack
+
+A stack, like an array, can store multiple data items of the same type. Operations on a stack are limited to **pushing** an item onto the stack and **popping** from the stack. 
+
+One way to implement a stack in `C` is using an array. A sepparate variable will mark the position of the stack top. When empty, the variable holding the value of the top will be 0. We store a value on the array by assigning that value to the array index stored on top.
+
+An incomplete fragment of this program is shown next:
+
+```C
+#include <stdbool.h>
+#define STACK_SIZE 100
+
+// these will be external variables
+int contents[STACK_SIZE];
+int top = 0;
+
+void make_empty(void){
+	top = 0;
+}
+
+bool is_empty(void){
+	return (top == 0);
+}
+
+bool is_full(void){
+	return (top == STACK_SIZE);
+}
+
+void push(int i){
+	if (is_full()){
+		stack_overflow();
+	} 
+	else{
+		contents[top++] = i;
+	}
+}
+
+int pop(void){
+	if (is_empty()){
+		stack_underflow();
+	}
+	else{
+		return contents[--top];
+	}
+}
+```
+
+### Pros. and Cons. of Externa Variables
+
+some reasons to be careful when using global variables:
+
+- maintenance is difficult when you need to check every function in the file to see how changing its definition changes the behaviour of the functions
+- its difficult to debug when multiple funcitons use it
+- low reusability of code
+
+### Example: guessing a number
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define MAX_NUMBER = 100;
+
+int secret_number;
+
+void initialize_number_generator(void);
+void choose_new_secret_number(void);
+void read_gues
+```
